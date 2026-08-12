@@ -128,8 +128,11 @@ bash docker_watcher.sh                 # 표 형태 출력
 bash docker_watcher.sh --json          # JSON 출력
 bash docker_watcher.sh --cosign --trivy --enforce   # 서명검증+취약점스캔+정책위반 시 exit≠0
 
-# 시스템 conda 설치/환경 점검
-bash conda_checker.sh
+# conda 환경 전수 스캔 → Anaconda 상용 채널 사용 패키지 감사 (라이선스 컴플라이언스)
+#   서버 내 모든 conda 환경의 설치 패키지 메타데이터를 읽어, defaults/pkgs/main/
+#   repo.anaconda.com 등 Anaconda 유료 채널에서 설치된 패키지를 플래그합니다.
+#   (conda-forge 등 무료 채널은 통과. sudo 있으면 타 사용자 환경까지 스캔)
+sudo bash conda_checker.sh
 
 # ollama 설치 흔적·캐시 점검
 bash check_ollama_install.sh
